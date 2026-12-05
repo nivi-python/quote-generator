@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>Quote Generator</title>
+<style>
+body { font-family: sans-serif; text-align: center; padding: 40px; background: #f8e8ff; }
+.card { background: white; padding: 30px; border-radius: 15px; max-width: 500px; margin: auto; }
+button { background: #a855f7; color: white; border: none; padding: 12px 20px; border-radius: 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>✨ Quote Generator</h2>
+  <p id="quote">Click below to get a quote!</p>
+  <h4 id="author"></h4>
+  <button onclick="getQuote()">New Quote</button>
+  <button onclick="getHistory()">Show History</button>
+  <div id="history"></div>
+</div>
+<script>
+async function getQuote(){
+  let res = await fetch('/get-quote');
+  let data = await res.json();
+  document.getElementById('quote').innerText = '"' + data.quote + '"';
+  document.getElementById('author').innerText = "- " + data.author;
+}
+async function getHistory(){
+  let res = await fetch('/history');
+  let data = await res.json();
+  let html = "<h3>History</h3>";
+  data.forEach(q => { html += `<p>"${q.quote}" - ${q.author}</p>` });
+  document.getElementById('history').innerHTML = html;
+}
+</script>
+</body>
+</html>
